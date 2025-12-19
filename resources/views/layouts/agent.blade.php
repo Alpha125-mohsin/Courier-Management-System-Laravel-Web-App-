@@ -337,7 +337,7 @@
                                 <p><strong>Status:</strong> <span class="status-badge status-${data.status}">${data.status.replace('_', ' ').toUpperCase()}</span></p>
                                 <p><strong>Current Location:</strong> ${data.current_location || 'Not available'}</p>
                                 <p><strong>Expected Delivery:</strong> ${data.expected_delivery_date}</p>
-                                <a href="/track?tracking_no=${data.tracking_no}" class="btn btn-sm btn-primary">View Details</a>
+                                <a href="/track?tracking_no=${data.tracking_no}" class="btn btn-sm btn-primary">cancel</a>
                             </div>
                         `);
                     } else {

@@ -48,7 +48,7 @@
                         <div class="col-md-6">
                             <div class="d-flex justify-content-end h-100">
                                 <div class="text-end">
-                                    <h4 class="text-success mb-1">₹{{ number_format($courier->price, 2) }}</h4>
+                                    <h4 class="text-success mb-1">pkr {{ number_format($courier->price, 2) }}</h4>
                                     <p class="text-muted mb-0">Total Amount</p>
                                     <div class="mt-2">
                                         <small class="text-muted">Type: </small>
@@ -288,7 +288,7 @@
                                     <tr>
                                         <th>Total Amount:</th>
                                         <td>
-                                            <h5 class="text-success mb-0">₹{{ number_format($courier->price, 2) }}</h5>
+                                            <h5 class="text-success mb-0">pkr {{ number_format($courier->price, 2) }}</h5>
                                         </td>
                                     </tr>
                                     <tr>
@@ -305,7 +305,7 @@
                                         <th>Insurance:</th>
                                         <td>
                                             @if($courier->insurance_amount > 0)
-                                            <span class="badge bg-info">Insured: ₹{{ number_format($courier->insurance_amount) }}</span>
+                                            <span class="badge bg-info">Insured: pkr {{ number_format($courier->insurance_amount) }}</span>
                                             @else
                                             <span class="badge bg-secondary">Not Insured</span>
                                             @endif
@@ -439,9 +439,9 @@
                     </h5>
                 </div>
                 <div class="card-body">
-                    <form action="{{ route('agent.couriers.update-status', $courier->id) }}" method="POST" id="updateStatusForm">
+                    <form action="{{ route('agent.couriers.status.update', $courier->id) }}" method="POST" id="updateStatusForm">
                         @csrf
-                        @method('PATCH')
+                      
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Update Status</label>
                             <select class="form-select" name="status" id="statusSelect">
