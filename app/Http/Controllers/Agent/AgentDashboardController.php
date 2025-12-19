@@ -7,6 +7,7 @@ use App\Models\Courier;
 use App\Models\Agent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AgentDashboardController extends Controller
 {
@@ -44,6 +45,20 @@ class AgentDashboardController extends Controller
         $agent = Auth::user()->agent;
         return view('agent.profile', compact('agent'));
     }
+    public function updatePassword(Request $request)
+{
+    $request->validate([
+        'current_password' => 'required|current_password',
+        'new_password' => 'required|min:8|confirmed',
+    ]);
+
+    $user = Auth::user();
+    $user->password = Hash::make($request->new_password);
+    $user->save();
+
+    return redirect()->route('agent.profile')
+        ->with('password_success', 'Password updated successfully.');
+}
 
     public function updateProfile(Request $request)
     {

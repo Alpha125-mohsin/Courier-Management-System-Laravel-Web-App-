@@ -38,22 +38,22 @@ Auth::routes(['register' => true]);
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-    
+
     // Profile
     Route::get('/profile', [AdminController::class, 'profile'])->name('profile');
     Route::put('/profile', [AdminController::class, 'updateProfile'])->name('profile.update');
     Route::put('/password', [AdminController::class, 'changePassword'])->name('password.update');
-    
+
     // Agents Management
     Route::resource('agents', AgentController::class);
-    
+
     // Couriers Management
     Route::resource('couriers', CourierController::class);
     Route::post('/couriers/{id}/status', [CourierController::class, 'updateStatus'])->name('couriers.status.update');
-    
+
     // Customers Management
     Route::resource('customers', CustomerController::class);
-    
+
     // Reports
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::post('/reports/generate', [ReportController::class, 'generate'])->name('reports.generate');
@@ -65,21 +65,21 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 Route::middleware(['auth', 'agent'])->prefix('agent')->name('agent.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [AgentDashboardController::class, 'dashboard'])->name('dashboard');
-    
+   Route::put('/profile/password', [AgentDashboardController::class, 'updatePassword'])->name('password.update');
     // Profile
     Route::get('/profile', [AgentDashboardController::class, 'profile'])->name('profile');
     Route::put('/profile', [AgentDashboardController::class, 'updateProfile'])->name('profile.update');
-    
+
     // Couriers
     Route::get('/couriers', [AgentCourierController::class, 'index'])->name('couriers.index');
     Route::get('/couriers/create', [AgentCourierController::class, 'create'])->name('couriers.create');
     Route::post('/couriers', [AgentCourierController::class, 'store'])->name('couriers.store');
     Route::get('/couriers/{id}', [AgentCourierController::class, 'show'])->name('couriers.show');
     Route::post('/couriers/{id}/status', [AgentCourierController::class, 'updateStatus'])->name('couriers.status.update');
-    
+
     // Branch Report
     Route::get('/branch-report', [AgentCourierController::class, 'branchReport'])->name('branch.report');
-    
+
     // Branch Couriers
     Route::get('/branch-couriers', [AgentDashboardController::class, 'branchCouriers'])->name('branch.couriers');
 });
@@ -88,14 +88,14 @@ Route::middleware(['auth', 'agent'])->prefix('agent')->name('agent.')->group(fun
 Route::middleware(['auth', 'user'])->prefix('user')->name('user.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
-    
+
     // Profile
     Route::get('/profile', [UserController::class, 'profile'])->name('profile');
     Route::put('/profile', [UserController::class, 'updateProfile'])->name('profile.update');
-    
+
     // My Couriers
     Route::get('/my-couriers', [UserController::class, 'myCouriers'])->name('couriers');
-    
+
     // Print
     Route::get('/print/{tracking_no}', [TrackingController::class, 'printDetails'])->name('print');
 });
@@ -103,11 +103,11 @@ Route::middleware(['auth', 'user'])->prefix('user')->name('user.')->group(functi
 // Home Route (Redirect based on role)
 Route::get('/home', function () {
     $user = auth()->user();
-    
+
     if (!$user) {
         return redirect('/login');
     }
-    
+
     switch ($user->role) {
         case 'admin':
             return redirect()->route('admin.dashboard');
