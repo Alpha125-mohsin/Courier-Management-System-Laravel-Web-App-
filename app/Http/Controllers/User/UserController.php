@@ -136,7 +136,59 @@ class UserController extends Controller
         return redirect()->route('user.profile')
             ->with('success', 'Password changed successfully.');
     }
+    
+public function courierDetails($id)
+{
+    $user = Auth::user();
+    
+    // Get customer record
+    $customer = Customer::where('email', $user->email)
+        ->orWhere('phone', $user->phone)
+        ->first();
 
+    if (!$customer) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Customer not found'
+        ]);
+    }
+
+    $courier = Courier::with(['sender', 'receiver', 'statusLogs'])
+        ->where(function($q) use ($customer) {
+            $q->where('sender_id', $customer->id)
+              ->orWhere('receiver_id', $customer->id);
+        })
+        ->findOrFail($id);
+
+    $html = view('user.couriers.details-modal', compact('courier'))->render();
+
+    return response()->json([
+        'success' => true,
+        'html' => $html
+    ]);
+}
+
+public function printDetails($id)
+{
+    $user = Auth::user();
+    
+    $customer = Customer::where('email', $user->email)
+        ->orWhere('phone', $user->phone)
+        ->first();
+
+    if (!$customer) {
+        abort(404);
+    }
+
+    $courier = Courier::with(['sender', 'receiver', 'statusLogs'])
+        ->where(function($q) use ($customer) {
+            $q->where('sender_id', $customer->id)
+              ->orWhere('receiver_id', $customer->id);
+        })
+        ->findOrFail($id);
+
+    return view('user.couriers.print', compact('courier'));
+}
     public function myCouriers(Request $request)
     {
         $user = Auth::user();

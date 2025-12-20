@@ -28,11 +28,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <a href="{{ route('track') }}" class="btn btn-outline-primary btn-lg w-100">
-                            <i class="fas fa-search-location me-2"></i> Advanced Track
-                        </a>
-                    </div>
+                  
                 </div>
                 
                 <div class="mt-3" id="trackingResult"></div>
@@ -70,10 +66,7 @@
                                        target="_blank">
                                         <i class="fas fa-print"></i>
                                     </a>
-                                    <a href="{{ route('track') }}?tracking_no={{ $courier->tracking_no }}" 
-                                       class="btn btn-sm btn-info">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
+                                    
                                 </div>
                             </div>
                         </div>

@@ -13,10 +13,10 @@
     
     <style>
         :root {
-            --primary-color: #9b59b6;
-            --secondary-color: #8e44ad;
-            --success-color: #27ae60;
-            --warning-color: #f39c12;
+            --primary-color: #120218ff;
+            --secondary-color: #5d595fff;
+            --success-color: #4f8f6aff;
+            --warning-color: #433621ff;
             --danger-color: #e74c3c;
         }
         
@@ -138,9 +138,7 @@
                 
                 <div class="mt-3 text-uppercase small text-muted">Courier Tracking</div>
                 
-                <a href="{{ route('track') }}" class="nav-link {{ request()->routeIs('track') ? 'active' : '' }}">
-                    <i class="fas fa-search me-2"></i> Track Courier
-                </a>
+                
                 
                 <a href="{{ route('user.couriers') }}" class="nav-link {{ request()->routeIs('user.couriers') ? 'active' : '' }}">
                     <i class="fas fa-box me-2"></i> My Couriers
@@ -175,11 +173,7 @@
                     
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav ms-auto">
-                            <li class="nav-item">
-                                <a href="{{ route('track') }}" class="btn btn-primary btn-sm">
-                                    <i class="fas fa-search me-1"></i> Track Now
-                                </a>
-                            </li>
+                            
                             <li class="nav-item dropdown ms-3">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                                     <i class="fas fa-user-circle me-2"></i>

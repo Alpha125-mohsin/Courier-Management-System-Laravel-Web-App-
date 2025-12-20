@@ -88,7 +88,9 @@ Route::middleware(['auth', 'agent'])->prefix('agent')->name('agent.')->group(fun
 Route::middleware(['auth', 'user'])->prefix('user')->name('user.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
-
+Route::get('/my-couriers', [UserController::class, 'myCouriers'])->name('my-couriers');
+  Route::get('/courier/{id}/details', [UserController::class, 'courierDetails'])->name('courier.details');
+    Route::get('/courier/{id}/print', [UserController::class, 'printDetails'])->name('print-details');
     // Profile
     Route::get('/profile', [UserController::class, 'profile'])->name('profile');
     Route::put('/profile', [UserController::class, 'updateProfile'])->name('profile.update');
