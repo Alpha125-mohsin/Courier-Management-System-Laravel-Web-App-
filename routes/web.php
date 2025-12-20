@@ -94,7 +94,8 @@ Route::get('/my-couriers', [UserController::class, 'myCouriers'])->name('my-cour
     // Profile
     Route::get('/profile', [UserController::class, 'profile'])->name('profile');
     Route::put('/profile', [UserController::class, 'updateProfile'])->name('profile.update');
-
+ Route::post('/change-password', [UserController::class, 'changePassword'])
+        ->name('password.change');
     // My Couriers
     Route::get('/my-couriers', [UserController::class, 'myCouriers'])->name('couriers');
 
